@@ -1,0 +1,105 @@
+history > /root/riwayat.txt
+cat /root/riwayat.txt
+    1  docker version
+    2  apt install -y docker.io
+    3  docker version
+    4  mkdir -p ~/web && cd ~/web
+    5* cat > index.html <<'EOF'
+<!DOCTYPE html>
+<html>
+<head><title>Web NIM 12345</title></head>
+<body>
+<h1>Image Docker buatan saya</h1>
+<p>Nama: Nazwa - NIM: 24231005</p>
+<p>Versi 1.0</p>
+</body>
+</html>
+EOF
+
+    6  cat > index.html <<'EOF'
+<!DOCTYPE html>
+<html>
+<head><title>Web NIM 12345</title></head>
+<body>
+<h1>Image Docker buatan saya</h1>
+<p>Nama: Nazwa - NIM: 12345</p>
+<p>Versi 1.0</p>
+</body>
+</html>
+EF
+
+
+    7  cat > index.html <<'EOF'
+<!DOCTYPE html>
+<html>
+<head><title>Web NIM 12345</title></head>
+<body>
+<h1>Image Docker buatan saya</h1>
+<p>Nama: Nazwa - NIM: 24231005</p>
+<p>Versi 1.0</p>
+</body>
+</html>
+EOF
+
+    8  cat index.html
+    9  cat > Dockerfile <<'EOF'
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+EOF
+
+   10  ls -l
+   11  docker build -t web-24231005:1.0 .
+   12  docker images
+   13  docker history web-24231005:1.0
+   14  docker run -d --name web1 -p 8080:80 web-24231005:1.0
+   15  curl localhost:8080
+   16  chmod 644 index.html
+   17  ls -l index.html
+   18  docker rm -f web1
+   19  docker build -t web-24231005:1.0 .
+   20  docker run -d --name web1 -p 8080:80 web-24231005:1.0
+   21  curl localhost:8080
+   22  mkdir -p ~/flask && cd ~/flask
+   23  cat > app.py <<'EOF'
+from flask import Flask
+import socket
+
+app = Flask(__name__)
+
+@app.route("/")
+def beranda():
+    return (
+        "<h1>Aplikasi Flask NIM 24231005</h1>"
+        "<p>Versi 1</p>"
+        f"<p>Dijalankan oleh container: {socket.gethostname()}</p>"
+    )
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
+EOF
+
+   24  echo "flask" > requirements.txt
+   25  cat > Dockerfile <<'EOF'
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+EXPOSE 5000
+CMD ["python", "app.py"]
+EOF
+
+   26  ls -l
+   27  docker build -t flask-24231005:1.0 .
+   28  docker run -d --name flask1 -p 5000:5000 flask-24231005:1.0
+   29  curl localhost:5000
+   30  sed -i 's/Versi 1/Versi 2/' app.py
+   31  docker build -t flask-24231005:2.0 .
+   32  docker login -u Nazwa_praktikum-cloud05
+   33  cat ~/web/Dockerfile
+   34  cat ~/web/index.html
+   35  cat ~/flask/Dockerfile
+   36  cat ~/flask/app.py
+   37  cat ~/flask/requirements.txt
+   38  history > /root/riwayat.txt
