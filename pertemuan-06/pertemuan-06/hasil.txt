@@ -1,0 +1,36 @@
+LAPORAN HASIL PRAKTIKUM CLOUD COMPUTING
+PERTEMUAN 6 - DOCKER VOLUME DAN NETWORK
+
+Nama: Selfester Johanes
+NIM: 24231005
+Program Studi: Sistem Informasi
+Universitas: Universitas Respati Yogyakarta
+
+1. DOCKER VOLUME
+Volume data-web berhasil dibuat.
+Volume db-data berhasil digunakan untuk penyimpanan database.
+
+2. BIND MOUNT
+Folder /root/situs berhasil dihubungkan dengan container Nginx.
+Pengujian read-only dilakukan.
+
+3. DATABASE MARIADB
+Database: kampus
+Tabel: mahasiswa
+
+Data mahasiswa:
+24231005 - Selfester Johanes
+24231006 - Nazwa
+
+4. DOCKER NETWORK
+Nama jaringan: jaringan-lab
+Driver: bridge
+Container API berhasil terhubung.
+
+5. ADMINER
+Adminer berhasil diakses melalui browser.
+Database kampus berhasil dibuka.
+Tabel mahasiswa berhasil menampilkan dua baris data.
+
+KESIMPULAN:
+Praktikum Docker Volume dan Network berhasil dilaksanakan. Named Volume, Bind Mount, MariaDB, Docker Network, dan Adminer berhasil digunakan.
