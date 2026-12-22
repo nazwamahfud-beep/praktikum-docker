@@ -1,0 +1,21 @@
+RIWAYAT PRAKTIKUM CLOUD COMPUTING - PERTEMUAN 7
+
+Nama: Selfester Johanes
+NIM: 24231005
+Program Studi: Sistem Informasi
+Universitas: Universitas Respati Yogyakarta
+
+Kegiatan Praktikum:
+1. Menyiapkan Docker dan Docker Compose.
+2. Menjalankan WordPress menggunakan Docker Compose.
+3. Menghubungkan WordPress dengan database MariaDB.
+4. Menguji persistensi data WordPress menggunakan Docker Volume.
+5. Membuat aplikasi Flask menggunakan Docker.
+6. Menghubungkan Flask dengan Redis.
+7. Menguji penghitung kunjungan menggunakan Redis.
+8. Menguji persistensi data Redis.
+9. Melakukan build ulang aplikasi Flask menjadi versi 2.
+
+Hasil:
+WordPress berhasil dijalankan dan data postingan tetap tersimpan setelah container dijalankan kembali.
+Aplikasi Flask dan Redis berhasil dijalankan. Jumlah kunjungan berhasil bertambah dan data tetap tersimpan setelah container dihentikan dan dijalankan kembali.
